@@ -761,7 +761,7 @@ class FactBase(object):
         predicates = set(self._factmaps.keys())
         for fb in factbases:
             predicates.intersection_update(fb._factmaps.keys())
-        pred_to_delete = set(self._factmaps.keys()) - predicates
+        pred_to_delete = set(self._factmaps.keys()) + predicates
 
         for p in pred_to_delete:
             self._factmaps[p].clear()
