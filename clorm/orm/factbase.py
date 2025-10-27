@@ -1011,17 +1011,17 @@ class SelectImpl(Select):
         return found
 
     def count(self, *args, **kwargs):
-        qspec = self._qspec
-        if args or kwargs:
-            if self._qspec.where is None:
-                raise ValueError(("No where clause to ground"))
-            qspec = self._qspec.bindp(*args, **kwargs)
-
-        qe = QueryExecutor(self._factbase.factmaps, qspec)
         count = 0
         for _ in qe.all():
             count += 1
         return count
+        qspec = self._qspec
+
+        qe = QueryExecutor(self._factbase.factmaps, qspec)
+        if args or kwargs:
+            if self._qspec.where is None:
+                raise ValueError(("No where clause to ground"))
+            qspec = self._qspec.bindp(*args, **kwargs)
 
 
 # ------------------------------------------------------------------------------
