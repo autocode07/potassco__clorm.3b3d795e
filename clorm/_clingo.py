@@ -123,17 +123,13 @@ class ModelOverride(object):
                            (Default: False)
 
         """
-        nargs = list(args)
         nkwargs = dict(kwargs)
         if len(nargs) >= 1 and "unifier" in nkwargs:
             raise TypeError("facts() got multiple values for argument 'unifier'")
         if len(nargs) >= 7 and "raise_on_empty" in nkwargs:
             raise TypeError("facts() got multiple values for argument 'raise_on_empty'")
-
-        raise_on_empty = nkwargs.pop("raise_on_empty", False)
         if len(nargs) >= 7:
             raise_on_empty = nargs.pop(6)
-        unifier = nkwargs.pop("unifier", None)
         if len(nargs) >= 1:
             unifier = nargs.pop(0)
 
