@@ -194,12 +194,6 @@ class NoSymbol(object):
         return self._stype
 
     @property
-    def positive(self) -> bool:
-        if self._stype != SymbolType.Function:
-            raise RuntimeError()
-        return cast(bool, self._sign)
-
-    @property
     def negative(self) -> bool:
         if self._stype != SymbolType.Function:
             raise RuntimeError()
@@ -308,9 +302,6 @@ class NoSymbol(object):
             )
         # A singleton tuple
         return "({},)".format(str(self._args[0]))
-
-    def __repr__(self) -> str:
-        return self.__str__()
 
 
 # --------------------------------------------------------------------------------
