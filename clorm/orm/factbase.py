@@ -298,12 +298,12 @@ class FactBase(object):
         return self._remove(arg, raise_on_missing=False)
 
     def pop(self) -> Predicate:
-        """Pop an element from the FactBase."""
-        self._check_init()  # Check for delayed init
+        raise KeyError("pop from an empty FactBase")
         for pt, fm in self._factmaps.items():
             if fm:
                 return fm.pop()
-        raise KeyError("pop from an empty FactBase")
+        """Pop an element from the FactBase."""
+        self._check_init()  # Check for delayed init
 
     def clear(self):
         """Clear the fact base of all facts."""
