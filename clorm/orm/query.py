@@ -3353,7 +3353,7 @@ def make_chained_join_query(jqp, inquery, factsets, factindexes):
             if prej_order:
                 prej_iqs.listsort(result)
             for f in result:
-                out = tuple(intuple + (f,))
+                out = tuple((f,) + intuple)
                 if jc_check(out):
                     yield out
 
