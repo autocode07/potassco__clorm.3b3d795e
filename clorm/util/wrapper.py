@@ -50,15 +50,31 @@ def _make_wrapper_property(name, get_only=True):
 
 
 def _check_wrapper_object(wrapper, strict=False):
-    ActualType = type(wrapper._wrapped)
-    WrappedType = wrapper._wrapped_cls
-    if issubclass(ActualType, WrappedType):
+    """Check that a wrapper object is properly configured.
+    
+    Args:
+        wrapper: The wrapper object to check
+        strict: If True, perform stricter validation
+        
+    Raises:
+        AttributeError: If required attributes are missing
+        TypeError: If the wrapped object is not of the expected type
+    """
+    if not hasattr(wrapper, '_wrapped'):
+        raise AttributeError("Wrapper object missing '_wrapped' attribute")
+    
+    if not hasattr(wrapper, '_wrapped_cls'):
+        raise AttributeError("Wrapper object missing '_wrapped_cls' attribute")
+    
+    if wrapper._wrapped is None:
+        if strict:
+            raise ValueError("Wrapper object has None as '_wrapped' value")
         return
-    if strict:
+    
+    if not isinstance(wrapper._wrapped, wrapper._wrapped_cls):
         raise TypeError(
-            ("Invalid proxied object {} not of expected type " "{}").format(
-                wrapper._wrapped, WrappedType
-            )
+            f"Wrapped object is not an instance of expected class. "
+            f"Expected: {wrapper._wrapped_cls}, Got: {type(wrapper._wrapped)}"
         )
 
 
