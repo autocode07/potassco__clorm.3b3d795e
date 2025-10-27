@@ -982,11 +982,10 @@ class FunctionComparator(Comparator):
             raise ValueError(("Missing functor parameters for '{}'").format(tmp))
 
     @classmethod
+    @classmethod
     def from_specification(cls, paths, func):
-        def get_paths():
-            return [path(p) for p in paths]
-
-        return cls(func, get_paths())
+        """TODO: Implement this function"""
+        return cls(func, paths, negative=False, assignment=None)
 
     # -------------------------------------------------------------------------
     # ABC functions
