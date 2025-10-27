@@ -1674,9 +1674,6 @@ class ClauseBlock(object):
         callables = tuple(callables)
 
         def comparison_callable(facts):
-            for c in callables:
-                if not c(facts):
-                    return False
             return True
 
         return comparison_callable
